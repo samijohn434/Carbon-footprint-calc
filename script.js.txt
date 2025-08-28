@@ -1,0 +1,20 @@
+document.getElementById('carbonForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const electricity = parseFloat(document.getElementById('electricity').value);
+  const carTravel = parseFloat(document.getElementById('carTravel').value);
+  const meatMeals = parseFloat(document.getElementById('meatMeals').value);
+
+  let footprint = electricity * 0.233 + carTravel * 0.121 + meatMeals * 1.5;
+
+  let message = '';
+  if (footprint < 20) {
+    message = "You have a good carbon footprint!";
+  } else if (footprint < 50) {
+    message = "Your carbon footprint is average.";
+  } else {
+    message = "Your carbon footprint is high. Try to reduce it!";
+  }
+
+  document.getElementById('result').innerText = `Your footprint is ${footprint.toFixed(2)} CO₂e. ${message}`;
+});
